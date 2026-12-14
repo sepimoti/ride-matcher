@@ -69,3 +69,25 @@ class MapDataSchema(BaseModel):
             seen_edges.add(key)
 
         return self
+
+class TrafficUpdateRequest(BaseModel):
+    model_config = ConfigDict(populate_by_name=True, extra="forbid")
+
+    traffic_factor: float = Field(..., alias="trafficFactor", ge=1)
+
+    @field_validator("traffic_factor")
+    @classmethod
+    def validate_finite_factor(cls, value: float) -> float:
+        if not math.isfinite(value):
+            raise ValueError("trafficFactor must be a finite number.")
+        return value
+
+
+class EdgeResponse(BaseModel):
+    model_config = ConfigDict(populate_by_name=True)
+
+    from_node: str = Field(..., alias="from")
+    to_node: str = Field(..., alias="to")
+    distance_m: float = Field(..., alias="distanceM")
+    base_time_sec: float = Field(..., alias="baseTimeSec")
+    traffic_factor: float = Field(..., alias="trafficFactor")

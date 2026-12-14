@@ -15,6 +15,7 @@ from app.core.exceptions import (
 )
 from app.db.map_repository import MapRepository
 from app.services.graph_service import GraphService
+from app.api.edges_router import router as edges_router
 
 
 def create_app(db_path: str | Path = DEFAULT_DB_PATH) -> FastAPI:
@@ -45,6 +46,7 @@ def create_app(db_path: str | Path = DEFAULT_DB_PATH) -> FastAPI:
         return JSONResponse(status_code=400, content={"detail": str(exc)})
 
     app.include_router(routes_router)
+    app.include_router(edges_router)
     return app
 
 

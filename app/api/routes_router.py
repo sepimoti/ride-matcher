@@ -13,6 +13,7 @@ def compute_route(payload: RouteRequest, request: Request) -> RouteResponse:
     result = graph_service.plan_route(
         start=payload.start,
         destination=payload.destination,
+        optimize=payload.optimize,
     )
     return RouteResponse(
         from_node=result.from_node,
