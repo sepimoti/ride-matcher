@@ -19,3 +19,6 @@ class NoRouteError(RideMatcherError):
 
 class InvalidRideRequestError(RideMatcherError):
     """Raised when a ride request violates domain rules."""
+
+class RideNotFoundError(RideMatcherError):
+    """Raised when a ride request ID does not exist."""
