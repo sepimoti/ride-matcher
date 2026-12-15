@@ -1,6 +1,11 @@
 # ride-matcher
 
-Traffic-aware route planning and real-time ride-matching backend service in Python, built with FastAPI and SQLite.
+**ride-matcher** is a traffic-aware route planning and real-time ride-matching backend service built with **Python**, **FastAPI**, and **SQLite**.
+
+It models city road networks as directed graphs with dynamic edge traffic factors, computes shortest or fastest routes, and matches compatible ride requests into shared trips while respecting per-rider detour limits, driving-time savings, and wait deadlines.
+
+- **Tech Stack:** Python 3.11+, FastAPI, Uvicorn, Pydantic v2, SQLite, pytest
+- **Context:** Backend Engineering Interview Assignment (Route Planning & Ride Matching)
 
 ## Features
 
